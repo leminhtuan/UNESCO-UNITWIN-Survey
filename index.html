@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khảo sát Chương trình Đào tạo UNESCO UNITWIN 2025</title>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <style>
+        :root {
+  /* Primitive Color Tokens */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+
+  --color-bg-1: rgba(59, 130, 246, 0.08);
+  --color-bg-2: rgba(245, 158, 11, 0.08);
+  --color-bg-3: rgba(34, 197, 94, 0.08);
+  --color-bg-4: rgba(239, 68, 68, 0.08);
+  --color-bg-5: rgba(147, 51, 234, 0.08);
+  --color-bg-6: rgba(249, 115, 22, 0.08);
+  --color-bg-7: rgba(236, 72, 153, 0.08);
+  --color-bg-8: rgba(6, 182, 212, 0.08);
+
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-gray-400-rgb: 119, 124, 124;
+    --color-teal-300-rgb: 50, 184, 198;
+    --color-gray-300-rgb: 167, 169, 169;
+    --color-gray-200-rgb: 245, 245, 245;
+
+    --color-bg-1: rgba(29, 78, 216, 0.15);
+    --color-bg-2: rgba(180, 83, 9, 0.15);
+    --color-bg-3: rgba(21, 128, 61, 0.15);
+    --color-bg-4: rgba(185, 28, 28, 0.15);
+    --color-bg-5: rgba(107, 33, 168, 0.15);
+    --color-bg-6: rgba(194, 65, 12, 0.15);
+    --color-bg-7: rgba(190, 24, 93, 0.15);
+    --color-bg-8: rgba(8, 145, 178, 0.15);
+
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+    --color-primary: var(--color-teal-300);
+    --color-primary-hover: var(--color-teal-400);
+    --color-primary-active: var(--color-teal-800);
+    --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+    --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+    --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-error: var(--color-red-400);
+    --color-success: var(--color-teal-300);
+    --color-btn-primary-text: var(--color-slate-900);
+    --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+  }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family-base);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: var(--line-height-normal);
+    font-size: var(--font-size-base);
+    padding: var(--space-24);
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.survey-header {
+    background-color: var(--color-surface);
+    padding: var(--space-32);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-card-border);
+    margin-bottom: var(--space-24);
+    box-shadow: var(--shadow-sm);
+}
+
+.survey-header h1 {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--space-16);
+    color: var(--color-text);
+}
+
+.survey-type-selection {
+    display: flex;
+    gap: var(--space-24);
+    margin-bottom: var(--space-20);
+    flex-wrap: wrap;
+}
+
+.survey-type-selection label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+}
+
+.survey-type-selection input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.date-input-group {
+    margin-top: var(--space-16);
+}
+
+.date-input-group label {
+    display: block;
+    margin-bottom: var(--space-8);
+    font-weight: var(--font-weight-medium);
+}
+
+.date-input-group input {
+    padding: var(--space-8) var(--space-12);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-base);
+    font-size: var(--font-size-base);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    width: 250px;
+}
+
+.progress-indicator {
+    background-color: var(--color-bg-1);
+    padding: var(--space-12) var(--space-16);
+    border-radius: var(--radius-base);
+    margin-bottom: var(--space-24);
+    text-align: center;
+    font-weight: var(--font-weight-medium);
+    border: 1px solid var(--color-border);
+}
+
+.section {
+    background-color: var(--color-surface);
+    padding: var(--space-24);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-card-border);
+    margin-bottom: var(--space-20);
+    box-shadow: var(--shadow-sm);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-20);
+    cursor: pointer;
+    user-select: none;
+}
+
+.section-header h2 {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+}
+
+.toggle-icon {
+    font-size: var(--font-size-xl);
+    color: var(--color-text-secondary);
+    transition: transform 0.3s ease;
+}
+
+.section.collapsed .toggle-icon {
+    transform: rotate(-90deg);
+}
+
+.section-content {
+    display: block;
+}
+
+.section.collapsed .section-content {
+    display: none;
+}
+
+.question {
+    margin-bottom: var(--space-24);
+}
+
+.question-label {
+    display: block;
+    font-weight: var(--font-weight-medium);
+    margin-bottom: var(--space-12);
+    color: var(--color-text);
+}
+
+.question-label.required::after {
+    content: " *";
+    color: var(--color-error);
+}
+
+.text-input {
+    width: 100%;
+    padding: var(--space-12);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-base);
+    font-size: var(--font-size-base);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-family: var(--font-family-base);
+}
+
+.text-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: var(--focus-ring);
+}
+
+.text-input.error {
+    border-color: var(--color-error);
+}
+
+.error-message {
+    color: var(--color-error);
+    font-size: var(--font-size-sm);
+    margin-top: var(--space-8);
+    display: none;
+}
+
+.error-message.show {
+    display: block;
+}
+
+.radio-group, .checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+}
+
+.radio-option, .checkbox-option {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-8);
+}
+
+.radio-option input[type="radio"],
+.checkbox-option input[type="checkbox"] {
+    margin-top: 4px;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.radio-option label,
+.checkbox-option label {
+    cursor: pointer;
+    flex: 1;
+}
+
+.other-input {
+    margin-left: 26px;
+    margin-top: var(--space-8);
+    display: none;
+}
+
+.other-input.show {
+    display: block;
+}
+
+.other-input input {
+    width: 100%;
+    max-width: 300px;
+    padding: var(--space-8) var(--space-12);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-base);
+    font-size: var(--font-size-sm);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+}
+
+.rating-scale {
+    margin-bottom: var(--space-16);
+}
+
+.rating-options {
+    display: flex;
+    gap: var(--space-16);
+    margin-top: var(--space-12);
+    flex-wrap: wrap;
+}
+
+.rating-option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+}
+
+.rating-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.rating-option label {
+    cursor: pointer;
+    font-weight: var(--font-weight-medium);
+}
+
+.rating-descriptions {
+    margin-top: var(--space-16);
+    padding: var(--space-16);
+    background-color: var(--color-bg-2);
+    border-radius: var(--radius-base);
+    border: 1px solid var(--color-border);
+}
+
+.rating-descriptions ol {
+    margin-left: var(--space-20);
+}
+
+.rating-descriptions li {
+    margin-bottom: var(--space-8);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+}
+
+.subsection {
+    margin-bottom: var(--space-32);
+    padding: var(--space-20);
+    background-color: var(--color-bg-3);
+    border-radius: var(--radius-base);
+    border: 1px solid var(--color-border);
+}
+
+.subsection h3 {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-16);
+    color: var(--color-text);
+}
+
+.rating-scale-note {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-20);
+    padding: var(--space-12);
+    background-color: var(--color-bg-1);
+    border-radius: var(--radius-base);
+    border: 1px solid var(--color-border);
+}
+
+.skill-question {
+    margin-bottom: var(--space-20);
+    padding-bottom: var(--space-16);
+    border-bottom: 1px solid var(--color-card-border-inner);
+}
+
+.skill-question:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.skill-question-text {
+    display: block;
+    margin-bottom: var(--space-12);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+}
+
+textarea.text-input {
+    min-height: 120px;
+    resize: vertical;
+    font-family: var(--font-family-base);
+}
+
+.action-buttons {
+    display: flex;
+    gap: var(--space-16);
+    margin-top: var(--space-32);
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: var(--space-12) var(--space-24);
+    border: none;
+    border-radius: var(--radius-base);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: var(--font-family-base);
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-btn-primary-text);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.btn-primary:active {
+    background-color: var(--color-primary-active);
+}
+
+.btn-secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-secondary-hover);
+}
+
+.btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.success-message {
+    background-color: var(--color-bg-3);
+    border: 1px solid var(--color-success);
+    color: var(--color-text);
+    padding: var(--space-16);
+    border-radius: var(--radius-base);
+    margin-top: var(--space-24);
+    display: none;
+    font-weight: var(--font-weight-medium);
+}
+
+.success-message.show {
+    display: block;
+}
+
+.footer {
+    margin-top: var(--space-40);
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-24);
+}
+
+.modal-content {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    overflow: auto;
+    border: 1px solid var(--color-card-border);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-24);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: var(--font-size-2xl);
+    color: var(--color-text);
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 32px;
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    line-height: 1;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-base);
+    transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-text);
+}
+
+.modal-body {
+    padding: var(--space-24);
+}
+
+.instruction-step {
+    margin-bottom: var(--space-24);
+}
+
+.instruction-step h3 {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-12);
+    color: var(--color-text);
+}
+
+.instruction-step p {
+    margin-bottom: var(--space-12);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+.instruction-step ol {
+    margin-left: var(--space-20);
+    color: var(--color-text);
+}
+
+.instruction-step li {
+    margin-bottom: var(--space-8);
+    line-height: 1.6;
+}
+
+.code-block {
+    background-color: var(--color-bg-8);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-base);
+    padding: var(--space-16);
+}
+
+.code-block pre {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    overflow-x: auto;
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+    color: var(--color-text);
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: var(--space-16);
+    }
+
+    .survey-header {
+        padding: var(--space-20);
+    }
+
+    .survey-header h1 {
+        font-size: var(--font-size-2xl);
+    }
+
+    .section {
+        padding: var(--space-16);
+    }
+
+    .rating-options {
+        gap: var(--space-12);
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .modal {
+        padding: var(--space-12);
+    }
+
+    .modal-content {
+        max-height: 95vh;
+    }
+
+    .modal-header,
+    .modal-body {
+        padding: var(--space-16);
+    }
+
+    .code-block pre {
+        font-size: 11px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="survey-header">
+            <h1>Khảo sát đánh giá trước/sau đào tạo<br>Chương trình UNITWIN UNESCO 2025</h1>
+            <p style="margin-top: var(--space-16); color: var(--color-text-secondary);">Vui lòng trả lời tất cả các câu hỏi để giúp chúng tôi đánh giá hiệu quả của chương trình đào tạo.</p>
+            
+            <div class="survey-type-selection">
+                <label>
+                    <input type="radio" name="survey_type" value="Trước đào tạo" required>
+                    Trước đào tạo
+                </label>
+                <label>
+                    <input type="radio" name="survey_type" value="Sau đào tạo" required>
+                    Sau đào tạo
+                </label>
+            </div>
+
+            <div class="date-input-group">
+                <label for="survey_date">Ngày:</label>
+                <input type="date" id="survey_date" class="text-input" required>
+            </div>
+        </div>
+
+        <div class="progress-indicator" id="progressIndicator">
+            Phần 1 trong 5
+        </div>
+
+        <form id="surveyForm">
+            <!-- Section A: Basic Information -->
+            <div class="section" id="section_a" data-section="1">
+                <div class="section-header" onclick="toggleSection('section_a')">
+                    <h2>PHẦN A: THÔNG TIN CƠ BẢN</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="question">
+                        <label class="question-label required" for="q1">1. Tên của bạn:</label>
+                        <input type="text" id="q1" name="q1" class="text-input" required>
+                        <div class="error-message" id="q1_error">Trường này là bắt buộc</div>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">2. Giới tính:</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="gender_male" name="q2" value="Male">
+                                <label for="gender_male">Nam</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="gender_female" name="q2" value="Female">
+                                <label for="gender_female">Nữ</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="gender_other" name="q2" value="Other">
+                                <label for="gender_other">Khác</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="gender_no_answer" name="q2" value="Prefer not to answer">
+                                <label for="gender_no_answer">Không muốn trả lời</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label required" for="q3">3. Tổ chức/Cơ quan:</label>
+                        <input type="text" id="q3" name="q3" class="text-input" required>
+                        <div class="error-message" id="q3_error">Trường này là bắt buộc</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section B: Programming Experience -->
+            <div class="section" id="section_b" data-section="2">
+                <div class="section-header" onclick="toggleSection('section_b')">
+                    <h2>PHẦN B: KINH NGHIỆM LẬP TRÌNH</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="question">
+                        <label class="question-label">7. Bạn đã sử dụng những ngôn ngữ lập trình hoặc công cụ nào? (Chọn tất cả các mục áp dụng)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="lang_scratch" name="q7" value="Scratch">
+                                <label for="lang_scratch">Scratch</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="lang_entry" name="q7" value="Entry">
+                                <label for="lang_entry">Entry</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="lang_appinventor" name="q7" value="App Inventor">
+                                <label for="lang_appinventor">App Inventor</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="lang_microbit" name="q7" value="Micro:bit">
+                                <label for="lang_microbit">Micro:bit</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="lang_dash" name="q7" value="Dash Robot">
+                                <label for="lang_dash">Dash Robot</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="lang_python" name="q7" value="Python">
+                                <label for="lang_python">Python</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="lang_c" name="q7" value="C/C++">
+                                <label for="lang_c">C/C++</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="lang_java" name="q7" value="Java">
+                                <label for="lang_java">Java</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="lang_other" name="q7" value="Other" onchange="toggleOtherInput()">
+                                <label for="lang_other">Other</label>
+                            </div>
+                            <div class="other-input" id="other_language_input">
+                                <input type="text" id="q7_other_text" placeholder="Vui lòng ghi rõ...">
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="lang_none" name="q7" value="None of the above" onchange="handleNoneCheckbox()">
+                                <label for="lang_none">Không có</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section C: Self-Assessment -->
+            <div class="section" id="section_c" data-section="3">
+                <div class="section-header" onclick="toggleSection('section_c')">
+                    <h2>PHẦN C: TỰ ĐÁNH GIÁ KỚ NĂNG LẬP TRÌNH</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="question">
+                        <label class="question-label">5. Bạn đánh giá khả năng của mình trong lập trình khối (ví dụ: Scratch, Entry) ở mức độ nào?</label>
+                        <div class="rating-scale">
+                            <div class="rating-options">
+                                <div class="rating-option">
+                                    <input type="radio" id="q5_1" name="q5" value="1">
+                                    <label for="q5_1">①</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q5_2" name="q5" value="2">
+                                    <label for="q5_2">②</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q5_3" name="q5" value="3">
+                                    <label for="q5_3">③</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q5_4" name="q5" value="4">
+                                    <label for="q5_4">④</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q5_5" name="q5" value="5">
+                                    <label for="q5_5">⑤</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rating-descriptions">
+                            <ol>
+                                <li>Không thể sử dụng</li>
+                                <li>Có thể theo hướng dẫn cơ bản để thực hiện lệnh đơn giản</li>
+                                <li>Có thể tạo và chạy các chương trình đơn giản độc lập</li>
+                                <li>Có thể phát triển các chương trình dựa trên hiểu biết về các nguyên tắc cơ bản</li>
+                                <li>Có thể thiết kế các thuật toán và triển khai các giải pháp hoàn chỉnh để giải quyết các vấn đề nhất định</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">6. Bạn đánh giá khả năng của mình trong lập trình văn bản (ví dụ: Python, C, Java) ở mức độ nào?</label>
+                        <div class="rating-scale">
+                            <div class="rating-options">
+                                <div class="rating-option">
+                                    <input type="radio" id="q6_1" name="q6" value="1">
+                                    <label for="q6_1">①</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q6_2" name="q6" value="2">
+                                    <label for="q6_2">②</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q6_3" name="q6" value="3">
+                                    <label for="q6_3">③</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q6_4" name="q6" value="4">
+                                    <label for="q6_4">④</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q6_5" name="q6" value="5">
+                                    <label for="q6_5">⑤</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rating-descriptions">
+                            <ol>
+                                <li>Cannot use it at all</li>
+                                <li>Can follow basic instructions to execute simple commands</li>
+                                <li>Can create and run simple programs independently</li>
+                                <li>Can develop programs based on understanding of core principles</li>
+                                <li>Can design algorithms and implement complete solutions to solve given problems</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section D: Project-Based Skills Assessment -->
+            <div class="section" id="section_d" data-section="4">
+                <div class="section-header" onclick="toggleSection('section_d')">
+                    <h2>PHẦN D: ĐÁNH GIÁ KỚ NĂNG DỰA TRÊN DỰ ÁN</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="rating-scale-note">
+                        <strong>Đánh giá khả năng hiện tại của bạn cho mỗi kỹ năng trên thang điểm 1-5:</strong><br>
+                        1 = Không chút nào | 2 = Không tốt | 3 = Vừa phải | 4 = Tốt | 5 = Rất tốt
+                    </div>
+
+                    <!-- Scratch Programming -->
+                    <div class="subsection">
+                        <h3>Lập trình Scratch</h3>
+                        
+                        <div class="skill-question">
+                            <label class="skill-question-text">7a. Tôi có thể tạo tài khoản Scratch và thiết lập môi trường phát triển (đăng nhập, tạo dự án, v.v.)</label>
+                            <div class="rating-options">
+                                <div class="rating-option">
+                                    <input type="radio" id="q7a_1" name="q7a" value="1">
+                                    <label for="q7a_1">1</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q7a_2" name="q7a" value="2">
+                                    <label for="q7a_2">2</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q7a_3" name="q7a" value="3">
+                                    <label for="q7a_3">3</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q7a_4" name="q7a" value="4">
+                                    <label for="q7a_4">4</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q7a_5" name="q7a" value="5">
+                                    <label for="q7a_5">5</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="skill-question">
+                            <label class="skill-question-text">7b. Tôi có thể tái tạo các chương trình bằng cách làm theo các ví dụ và hướng dẫn được cung cấp</label>
+                            <div class="rating-options">
+                                <div class="rating-option">
+                                    <input type="radio" id="q7b_1" name="q7b" value="1">
+                                    <label for="q7b_1">1</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q7b_2" name="q7b" value="2">
+                                    <label for="q7b_2">2</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q7b_3" name="q7b" value="3">
+                                    <label for="q7b_3">3</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q7b_4" name="q7b" value="4">
+                                    <label for="q7b_4">4</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q7b_5" name="q7b" value="5">
+                                    <label for="q7b_5">5</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="skill-question">
+                            <label class="skill-question-text">7c. Tôi có thể phát triển các chương trình Scratch gốc để giải quyết các vấn đề cụ thể</label>
+                            <div class="rating-options">
+                                <div class="rating-option">
+                                    <input type="radio" id="q7c_1" name="q7c" value="1">
+                                    <label for="q7c_1">1</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q7c_2" name="q7c" value="2">
+                                    <label for="q7c_2">2</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q7c_3" name="q7c" value="3">
+                                    <label for="q7c_3">3</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q7c_4" name="q7c" value="4">
+                                    <label for="q7c_4">4</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q7c_5" name="q7c" value="5">
+                                    <label for="q7c_5">5</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="skill-question">
+                            <label class="skill-question-text">7d. Tôi có thể gỡ lỗi các chương trình hiện có và thêm các tính năng mới</label>
+                            <div class="rating-options">
+                                <div class="rating-option">
+                                    <input type="radio" id="q7d_1" name="q7d" value="1">
+                                    <label for="q7d_1">1</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q7d_2" name="q7d" value="2">
+                                    <label for="q7d_2">2</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q7d_3" name="q7d" value="3">
+                                    <label for="q7d_3">3</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q7d_4" name="q7d" value="4">
+                                    <label for="q7d_4">4</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q7d_5" name="q7d" value="5">
+                                    <label for="q7d_5">5</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Micro:bit Programming -->
+                    <div class="subsection">
+                        <h3>Lập trình Micro:bit</h3>
+                        
+                        <div class="skill-question">
+                            <label class="skill-question-text">8a. Tôi có thể kết nối Micro:bit với máy tính và thiết lập môi trường phát triển</label>
+                            <div class="rating-options">
+                                <div class="rating-option">
+                                    <input type="radio" id="q8a_1" name="q8a" value="1">
+                                    <label for="q8a_1">1</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q8a_2" name="q8a" value="2">
+                                    <label for="q8a_2">2</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q8a_3" name="q8a" value="3">
+                                    <label for="q8a_3">3</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q8a_4" name="q8a" value="4">
+                                    <label for="q8a_4">4</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q8a_5" name="q8a" value="5">
+                                    <label for="q8a_5">5</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="skill-question">
+                            <label class="skill-question-text">8b. Tôi có thể tải xuống và chạy các chương trình mẫu trên thiết bị Micro:bit</label>
+                            <div class="rating-options">
+                                <div class="rating-option">
+                                    <input type="radio" id="q8b_1" name="q8b" value="1">
+                                    <label for="q8b_1">1</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q8b_2" name="q8b" value="2">
+                                    <label for="q8b_2">2</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q8b_3" name="q8b" value="3">
+                                    <label for="q8b_3">3</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q8b_4" name="q8b" value="4">
+                                    <label for="q8b_4">4</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q8b_5" name="q8b" value="5">
+                                    <label for="q8b_5">5</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="skill-question">
+                            <label class="skill-question-text">8c. Tôi có thể xác định và lựa chọn các cảm biến thích hợp cho các tác vụ cụ thể</label>
+                            <div class="rating-options">
+                                <div class="rating-option">
+                                    <input type="radio" id="q8c_1" name="q8c" value="1">
+                                    <label for="q8c_1">1</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q8c_2" name="q8c" value="2">
+                                    <label for="q8c_2">2</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q8c_3" name="q8c" value="3">
+                                    <label for="q8c_3">3</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q8c_4" name="q8c" value="4">
+                                    <label for="q8c_4">4</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q8c_5" name="q8c" value="5">
+                                    <label for="q8c_5">5</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="skill-question">
+                            <label class="skill-question-text">8d. Tôi có thể tạo các dự án Micro:bit hoàn chỉnh bằng cách sử dụng các cảm biến để giải quyết các vấn đề nhất định</label>
+                            <div class="rating-options">
+                                <div class="rating-option">
+                                    <input type="radio" id="q8d_1" name="q8d" value="1">
+                                    <label for="q8d_1">1</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q8d_2" name="q8d" value="2">
+                                    <label for="q8d_2">2</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q8d_3" name="q8d" value="3">
+                                    <label for="q8d_3">3</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q8d_4" name="q8d" value="4">
+                                    <label for="q8d_4">4</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q8d_5" name="q8d" value="5">
+                                    <label for="q8d_5">5</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- App Inventor -->
+                    <div class="subsection">
+                        <h3>App Inventor</h3>
+                        
+                        <div class="skill-question">
+                            <label class="skill-question-text">9a. Tôi có thể tạo tài khoản App Inventor và cấu hình môi trường phát triển di động</label>
+                            <div class="rating-options">
+                                <div class="rating-option">
+                                    <input type="radio" id="q9a_1" name="q9a" value="1">
+                                    <label for="q9a_1">1</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q9a_2" name="q9a" value="2">
+                                    <label for="q9a_2">2</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q9a_3" name="q9a" value="3">
+                                    <label for="q9a_3">3</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q9a_4" name="q9a" value="4">
+                                    <label for="q9a_4">4</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q9a_5" name="q9a" value="5">
+                                    <label for="q9a_5">5</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="skill-question">
+                            <label class="skill-question-text">9b. Tôi có thể xây dựng các nguyên mẫu ứng dụng cơ bản dựa trên các yêu cầu nhất định</label>
+                            <div class="rating-options">
+                                <div class="rating-option">
+                                    <input type="radio" id="q9b_1" name="q9b" value="1">
+                                    <label for="q9b_1">1</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q9b_2" name="q9b" value="2">
+                                    <label for="q9b_2">2</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q9b_3" name="q9b" value="3">
+                                    <label for="q9b_3">3</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q9b_4" name="q9b" value="4">
+                                    <label for="q9b_4">4</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q9b_5" name="q9b" value="5">
+                                    <label for="q9b_5">5</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="skill-question">
+                            <label class="skill-question-text">9c. Tôi có thể thiết kế giao diện người dùng đáp ứng các thông số kỹ thuật của dự án</label>
+                            <div class="rating-options">
+                                <div class="rating-option">
+                                    <input type="radio" id="q9c_1" name="q9c" value="1">
+                                    <label for="q9c_1">1</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q9c_2" name="q9c" value="2">
+                                    <label for="q9c_2">2</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q9c_3" name="q9c" value="3">
+                                    <label for="q9c_3">3</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q9c_4" name="q9c" value="4">
+                                    <label for="q9c_4">4</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q9c_5" name="q9c" value="5">
+                                    <label for="q9c_5">5</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="skill-question">
+                            <label class="skill-question-text">9d. Tôi có thể phát triển các ứng dụng chức năng đầy đủ bằng cách kết hợp thiết kế giao diện và logic lập trình</label>
+                            <div class="rating-options">
+                                <div class="rating-option">
+                                    <input type="radio" id="q9d_1" name="q9d" value="1">
+                                    <label for="q9d_1">1</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q9d_2" name="q9d" value="2">
+                                    <label for="q9d_2">2</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q9d_3" name="q9d" value="3">
+                                    <label for="q9d_3">3</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q9d_4" name="q9d" value="4">
+                                    <label for="q9d_4">4</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q9d_5" name="q9d" value="5">
+                                    <label for="q9d_5">5</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dash Robot Programming -->
+                    <div class="subsection">
+                        <h3>Lập trình Dash Robot</h3>
+                        
+                        <div class="skill-question">
+                            <label class="skill-question-text">10a. Tôi có thể điều khiển chuyển động và trạng thái của Dash Robot bằng cách sử dụng ứng dụng đi kèm</label>
+                            <div class="rating-options">
+                                <div class="rating-option">
+                                    <input type="radio" id="q10a_1" name="q10a" value="1">
+                                    <label for="q10a_1">1</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q10a_2" name="q10a" value="2">
+                                    <label for="q10a_2">2</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q10a_3" name="q10a" value="3">
+                                    <label for="q10a_3">3</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q10a_4" name="q10a" value="4">
+                                    <label for="q10a_4">4</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q10a_5" name="q10a" value="5">
+                                    <label for="q10a_5">5</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="skill-question">
+                            <label class="skill-question-text">10b. Tôi có thể tạo các chương trình diễn đạt ý tưởng sáng tạo thông qua hành vi của Dash Robot</label>
+                            <div class="rating-options">
+                                <div class="rating-option">
+                                    <input type="radio" id="q10b_1" name="q10b" value="1">
+                                    <label for="q10b_1">1</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q10b_2" name="q10b" value="2">
+                                    <label for="q10b_2">2</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q10b_3" name="q10b" value="3">
+                                    <label for="q10b_3">3</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q10b_4" name="q10b" value="4">
+                                    <label for="q10b_4">4</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q10b_5" name="q10b" value="5">
+                                    <label for="q10b_5">5</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Python Programming -->
+                    <div class="subsection">
+                        <h3>Lập trình Python</h3>
+                        
+                        <div class="skill-question">
+                            <label class="skill-question-text">11a. Tôi có thể thiết lập các môi trường phát triển Python (Google Colab, PyCharm, v.v.) và chạy các lệnh đầu ra cơ bản</label>
+                            <div class="rating-options">
+                                <div class="rating-option">
+                                    <input type="radio" id="q11a_1" name="q11a" value="1">
+                                    <label for="q11a_1">1</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q11a_2" name="q11a" value="2">
+                                    <label for="q11a_2">2</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q11a_3" name="q11a" value="3">
+                                    <label for="q11a_3">3</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q11a_4" name="q11a" value="4">
+                                    <label for="q11a_4">4</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q11a_5" name="q11a" value="5">
+                                    <label for="q11a_5">5</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="skill-question">
+                            <label class="skill-question-text">11b. Tôi có thể sao chép các chương trình mẫu xử lý dữ liệu số và văn bản</label>
+                            <div class="rating-options">
+                                <div class="rating-option">
+                                    <input type="radio" id="q11b_1" name="q11b" value="1">
+                                    <label for="q11b_1">1</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q11b_2" name="q11b" value="2">
+                                    <label for="q11b_2">2</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q11b_3" name="q11b" value="3">
+                                    <label for="q11b_3">3</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q11b_4" name="q11b" value="4">
+                                    <label for="q11b_4">4</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q11b_5" name="q11b" value="5">
+                                    <label for="q11b_5">5</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="skill-question">
+                            <label class="skill-question-text">11c. Tôi có thể triển khai các chương trình Python phù hợp cho các kiểu dữ liệu và mục tiêu giải quyết vấn đề cụ thể</label>
+                            <div class="rating-options">
+                                <div class="rating-option">
+                                    <input type="radio" id="q11c_1" name="q11c" value="1">
+                                    <label for="q11c_1">1</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q11c_2" name="q11c" value="2">
+                                    <label for="q11c_2">2</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q11c_3" name="q11c" value="3">
+                                    <label for="q11c_3">3</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q11c_4" name="q11c" value="4">
+                                    <label for="q11c_4">4</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q11c_5" name="q11c" value="5">
+                                    <label for="q11c_5">5</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="skill-question">
+                            <label class="skill-question-text">11d. Tôi có thể xác định và sửa lỗi lập trình bằng cách sử dụng thông báo lỗi và các kỹ thuật gỡ lỗi</label>
+                            <div class="rating-options">
+                                <div class="rating-option">
+                                    <input type="radio" id="q11d_1" name="q11d" value="1">
+                                    <label for="q11d_1">1</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q11d_2" name="q11d" value="2">
+                                    <label for="q11d_2">2</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q11d_3" name="q11d" value="3">
+                                    <label for="q11d_3">3</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q11d_4" name="q11d" value="4">
+                                    <label for="q11d_4">4</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="q11d_5" name="q11d" value="5">
+                                    <label for="q11d_5">5</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section E: Additional Comments -->
+            <div class="section" id="section_e" data-section="5">
+                <div class="section-header" onclick="toggleSection('section_e')">
+                    <h2>PHẦN E: BÌNH LUẬN BỔ SUNG</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="question">
+                        <label class="question-label" for="q12">12. Vui lòng chia sẻ bất kỳ suy nghĩ bổ sung nào về kinh nghiệm lập trình của bạn hoặc kỳ vọng của bạn với chương trình đào tạo này:</label>
+                        <textarea id="q12" name="q12" class="text-input" rows="6"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button type="submit" class="btn btn-primary">Gửi Khảo sát</button>
+                <button type="button" id="exportExcelBtn" class="btn btn-secondary" disabled onclick="exportToExcel()">Tải xuống Excel</button>
+                <button type="button" id="exportSheetsBtn" class="btn btn-secondary" disabled onclick="openSheetsModal()">Gửi đến Google Sheet</button>
+            </div>
+
+            <div class="success-message" id="successMessage">
+✓ Khảo sát đã được gửi thành công! Bạn có thể xuất kết quả của mình ngay bây giờ.
+            </div>
+        </form>
+
+        <div class="footer">
+            Cảm ơn bạn đã hoàn thành bản đánh giá này. Các phản hồi của bạn sẽ giúp chúng tôi đo lường hiệu quả của chương trình đào tạo và điều chỉnh các buổi sau để đáp ứng tốt hơn nhu cầu của người tham gia.
+        </div>
+
+        <!-- Google Sheets Modal -->
+        <div id="sheetsModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Hướng dẫn Gửi Dữ liệu đến Google Sheet</h2>
+                    <button class="close-btn" onclick="closeSheetsModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="instruction-step">
+                        <h3>Bước 1: Tạo Google Sheet</h3>
+                        <p>Truy cập <a href="https://sheet.google.com" target="_blank">sheet.google.com</a> và tạo một bảng tính mới. Đặt tên là "Kết quả Khảo sát UNESCO UNITWIN"</p>
+                    </div>
+
+                    <div class="instruction-step">
+                        <h3>Bước 2: Tạo Google Apps Script</h3>
+                        <p>Đi tới <strong>Extensions &gt; Apps Script</strong> và dán mã bên dưới vào trình soạn thảo</p>
+                        <div class="code-block">
+                            <button class="btn btn-secondary" onclick="copyScriptCode()" style="margin-bottom: var(--space-12);">Sao chép Mã</button>
+                            <pre id="scriptCode">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  
+  // Nếu sheet trống, thêm tiêu đề
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([
+      'Ngày gửi', 'Loại khảo sát', 'Ngày', 'Tên', 'Giới tính', 
+      'Tổ chức', 'Kinh nghiệm lập trình', 'Lập trình khối', 
+      'Lập trình văn bản', 'Scratch 7a', 'Scratch 7b', 'Scratch 7c', 
+      'Scratch 7d', 'Micro:bit 8a', 'Micro:bit 8b', 'Micro:bit 8c', 
+      'Micro:bit 8d', 'App Inventor 9a', 'App Inventor 9b', 'App Inventor 9c', 
+      'App Inventor 9d', 'Dash 10a', 'Dash 10b', 'Python 11a', 'Python 11b', 
+      'Python 11c', 'Python 11d', 'Bình luẫn'
+    ]);
+  }
+  
+  // Thêm dữ liệu mới
+  sheet.appendRow([
+    new Date().toLocaleString('vi-VN'),
+    data.survey_type || '',
+    data.date || '',
+    data.name || '',
+    data.gender || '',
+    data.institution || '',
+    data.languages_experience || '',
+    data.block_programming_rating || '',
+    data.text_programming_rating || '',
+    data.scratch_7a || '',
+    data.scratch_7b || '',
+    data.scratch_7c || '',
+    data.scratch_7d || '',
+    data.microbit_8a || '',
+    data.microbit_8b || '',
+    data.microbit_8c || '',
+    data.microbit_8d || '',
+    data.appinventor_9a || '',
+    data.appinventor_9b || '',
+    data.appinventor_9c || '',
+    data.appinventor_9d || '',
+    data.dash_10a || '',
+    data.dash_10b || '',
+    data.python_11a || '',
+    data.python_11b || '',
+    data.python_11c || '',
+    data.python_11d || '',
+    data.additional_comments || ''
+  ]);
+  
+  return ContentService.createTextOutput(JSON.stringify({success: true}));
+}</pre>
+                        </div>
+                    </div>
+
+                    <div class="instruction-step">
+                        <h3>Bước 3: Triển khai ứng dụng</h3>
+                        <ol>
+                            <li>Nhấp vào <strong>Deploy &gt; New Deployment</strong></li>
+                            <li>Chọn <strong>Web app</strong></li>
+                            <li>Đặt <strong>Execute as</strong> thành tài khoản Google của bạn</li>
+                            <li>Đặt <strong>Who has access</strong> thành <strong>Anyone</strong></li>
+                            <li>Nhấp <strong>Deploy</strong> và sao chép URL triển khai</li>
+                        </ol>
+                    </div>
+
+                    <div class="instruction-step">
+                        <h3>Bước 4: Nhập URL triển khai</h3>
+                        <input type="text" id="sheetsUrl" class="text-input" placeholder="Dán URL Web App từ Google Apps Script..." style="margin-bottom: var(--space-12);">
+                        <div style="display: flex; gap: var(--space-12);">
+                            <button class="btn btn-secondary" onclick="testConnection()">Kiểm Tra Kết Nối</button>
+                            <button class="btn btn-primary" onclick="sendToSheets()">Gửi Dữ Liệu</button>
+                        </div>
+                        <div id="sheetsStatus" style="margin-top: var(--space-12);"></div>
+                    </div>
+
+                    <div class="instruction-step" style="background-color: var(--color-bg-1); padding: var(--space-16); border-radius: var(--radius-base);">
+                        <h3 style="margin-bottom: var(--space-12);">Hướng dẫn Hosting</h3>
+                        <p style="margin-bottom: var(--space-8);"><strong>Cách 1: Sử dụng GitHub Pages (Miễn phí)</strong></p>
+                        <ol style="margin-left: var(--space-20); margin-bottom: var(--space-16);">
+                            <li>Tạo tài khoản tại <a href="https://github.com" target="_blank">github.com</a></li>
+                            <li>Tạo repository mới và upload file HTML này</li>
+                            <li>Vào Settings &gt; Pages, chọn branch và lưu</li>
+                            <li>Trang web sẽ có ở https://[tên-người-dùng].github.io/[tên-repo]</li>
+                        </ol>
+                        <p style="margin-bottom: var(--space-8);"><strong>Cách 2: Sử dụng Netlify (Miễn phí)</strong></p>
+                        <ol style="margin-left: var(--space-20); margin-bottom: var(--space-16);">
+                            <li>Truy cập <a href="https://netlify.com" target="_blank">netlify.com</a> và đăng ký</li>
+                            <li>Kéo thả file HTML vào vùng "Drop"</li>
+                            <li>Netlify sẽ tự động triển khai và cho bạn URL</li>
+                        </ol>
+                        <p style="margin-bottom: var(--space-8);"><strong>Cách 3: Chia sẻ trực tiếp</strong></p>
+                        <p style="margin-left: var(--space-20);">Bạn có thể gửi file HTML này trực tiếp cho người tham gia và họ có thể mở nó trên trình duyệt của mình.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Store survey data in memory
+        let surveyData = {};
+        let isSubmitted = false;
+
+        // Set default date to today
+        document.getElementById('survey_date').valueAsDate = new Date();
+
+        // Toggle section collapse
+        function toggleSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.classList.toggle('collapsed');
+        }
+
+        // Handle "Other" checkbox to show text input
+        function toggleOtherInput() {
+            const otherCheckbox = document.getElementById('lang_other');
+            const otherInput = document.getElementById('other_language_input');
+            if (otherCheckbox.checked) {
+                otherInput.classList.add('show');
+            } else {
+                otherInput.classList.remove('show');
+                document.getElementById('q7_other_text').value = '';
+            }
+        }
+
+        // Handle "None of the above" checkbox
+        function handleNoneCheckbox() {
+            const noneCheckbox = document.getElementById('lang_none');
+            const checkboxes = document.querySelectorAll('input[name="q7"]');
+            
+            if (noneCheckbox.checked) {
+                checkboxes.forEach(cb => {
+                    if (cb.id !== 'lang_none') {
+                        cb.checked = false;
+                    }
+                });
+                document.getElementById('other_language_input').classList.remove('show');
+                document.getElementById('q7_other_text').value = '';
+            }
+        }
+
+        // Uncheck "None" if any other checkbox is selected
+        document.querySelectorAll('input[name="q7"]').forEach(checkbox => {
+            if (checkbox.id !== 'lang_none') {
+                checkbox.addEventListener('change', function() {
+                    if (this.checked) {
+                        document.getElementById('lang_none').checked = false;
+                    }
+                });
+            }
+        });
+
+        // Update progress indicator based on scroll position
+        window.addEventListener('scroll', updateProgressIndicator);
+
+        function updateProgressIndicator() {
+            const sections = document.querySelectorAll('.section');
+            const scrollPosition = window.scrollY + window.innerHeight / 2;
+            
+            let currentSection = 1;
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                const absoluteTop = rect.top + window.scrollY;
+                
+                if (scrollPosition >= absoluteTop) {
+                    currentSection = parseInt(section.dataset.section);
+                }
+            });
+            
+            document.getElementById('progressIndicator').textContent = `Phần ${currentSection} trong 5`;
+        }
+
+        // Form submission
+        document.getElementById('surveyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate required fields
+            const name = document.getElementById('q1').value.trim();
+            const institution = document.getElementById('q3').value.trim();
+            const surveyType = document.querySelector('input[name="survey_type"]:checked');
+            const surveyDate = document.getElementById('survey_date').value;
+            
+            let hasError = false;
+            
+            // Clear previous errors
+            document.querySelectorAll('.error-message').forEach(el => el.classList.remove('show'));
+            document.querySelectorAll('.text-input').forEach(el => el.classList.remove('error'));
+            
+            if (!name) {
+                document.getElementById('q1').classList.add('error');
+                document.getElementById('q1_error').classList.add('show');
+                hasError = true;
+            }
+            
+            if (!institution) {
+                document.getElementById('q3').classList.add('error');
+                document.getElementById('q3_error').classList.add('show');
+                hasError = true;
+            }
+            
+            if (!surveyType) {
+                alert('Vui lòng chọn loại khảo sát (Trước đào tạo hoặc Sau đào tạo)');
+                hasError = true;
+            }
+            
+            if (!surveyDate) {
+                alert('Vui lòng chọn ngày');
+                hasError = true;
+            }
+            
+            if (hasError) {
+                return;
+            }
+            
+            // Collect all form data
+            collectFormData();
+            
+            // Show success message
+            document.getElementById('successMessage').classList.add('show');
+            document.getElementById('exportExcelBtn').disabled = false;
+            document.getElementById('exportSheetsBtn').disabled = false;
+            isSubmitted = true;
+            
+            // Scroll to success message
+            document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        function collectFormData() {
+            // Survey type and date
+            surveyData.survey_type = document.querySelector('input[name="survey_type"]:checked')?.value || '';
+            surveyData.date = document.getElementById('survey_date').value;
+            
+            // Section A: Basic Information
+            surveyData.name = document.getElementById('q1').value;
+            surveyData.gender = document.querySelector('input[name="q2"]:checked')?.value || '';
+            surveyData.institution = document.getElementById('q3').value;
+            
+            // Section B: Programming Experience
+            const languages = [];
+            document.querySelectorAll('input[name="q7"]:checked').forEach(cb => {
+                if (cb.value === 'Other') {
+                    const otherText = document.getElementById('q7_other_text').value.trim();
+                    if (otherText) {
+                        languages.push(`Other: ${otherText}`);
+                    }
+                } else {
+                    languages.push(cb.value);
+                }
+            });
+            surveyData.languages_experience = languages.join(', ');
+            
+            // Section C: Self-Assessment
+            surveyData.block_programming_rating = document.querySelector('input[name="q5"]:checked')?.value || '';
+            surveyData.text_programming_rating = document.querySelector('input[name="q6"]:checked')?.value || '';
+            
+            // Section D: Project-Based Skills
+            // Scratch
+            surveyData.scratch_7a = document.querySelector('input[name="q7a"]:checked')?.value || '';
+            surveyData.scratch_7b = document.querySelector('input[name="q7b"]:checked')?.value || '';
+            surveyData.scratch_7c = document.querySelector('input[name="q7c"]:checked')?.value || '';
+            surveyData.scratch_7d = document.querySelector('input[name="q7d"]:checked')?.value || '';
+            
+            // Micro:bit
+            surveyData.microbit_8a = document.querySelector('input[name="q8a"]:checked')?.value || '';
+            surveyData.microbit_8b = document.querySelector('input[name="q8b"]:checked')?.value || '';
+            surveyData.microbit_8c = document.querySelector('input[name="q8c"]:checked')?.value || '';
+            surveyData.microbit_8d = document.querySelector('input[name="q8d"]:checked')?.value || '';
+            
+            // App Inventor
+            surveyData.appinventor_9a = document.querySelector('input[name="q9a"]:checked')?.value || '';
+            surveyData.appinventor_9b = document.querySelector('input[name="q9b"]:checked')?.value || '';
+            surveyData.appinventor_9c = document.querySelector('input[name="q9c"]:checked')?.value || '';
+            surveyData.appinventor_9d = document.querySelector('input[name="q9d"]:checked')?.value || '';
+            
+            // Dash Robot
+            surveyData.dash_10a = document.querySelector('input[name="q10a"]:checked')?.value || '';
+            surveyData.dash_10b = document.querySelector('input[name="q10b"]:checked')?.value || '';
+            
+            // Python
+            surveyData.python_11a = document.querySelector('input[name="q11a"]:checked')?.value || '';
+            surveyData.python_11b = document.querySelector('input[name="q11b"]:checked')?.value || '';
+            surveyData.python_11c = document.querySelector('input[name="q11c"]:checked')?.value || '';
+            surveyData.python_11d = document.querySelector('input[name="q11d"]:checked')?.value || '';
+            
+            // Section E: Additional Comments
+            surveyData.additional_comments = document.getElementById('q12').value;
+        }
+
+        function exportToExcel() {
+            if (!isSubmitted) {
+                alert('Vui lòng gửi khảo sát trước');
+                return;
+            }
+            
+            // Create workbook
+            const wb = XLSX.utils.book_new();
+            
+            // Create worksheet data
+            const wsData = [
+                // Metadata row
+                ['Khảo sát đánh giá trước/sau đào tạo Chương trình UNITWIN UNESCO 2025'],
+                ['Loại khảo sát:', surveyData.survey_type, 'Ngày:', surveyData.date],
+                [], // Empty row
+                // Headers
+                [
+                    'Tên',
+                    'Giới tính',
+                    'Tổ chức/Cơ quan',
+                    'Ngôn ngữ lập trình/Công cụ đã sử dụng',
+                    'Đánh giá lập trình khối (1-5)',
+                    'Đánh giá lập trình văn bản (1-5)',
+                    'Scratch 7a',
+                    'Scratch 7b',
+                    'Scratch 7c',
+                    'Scratch 7d',
+                    'Micro:bit 8a',
+                    'Micro:bit 8b',
+                    'Micro:bit 8c',
+                    'Micro:bit 8d',
+                    'App Inventor 9a',
+                    'App Inventor 9b',
+                    'App Inventor 9c',
+                    'App Inventor 9d',
+                    'Dash Robot 10a',
+                    'Dash Robot 10b',
+                    'Python 11a',
+                    'Python 11b',
+                    'Python 11c',
+                    'Python 11d',
+                    'Bình luận bổ sung'
+                ],
+                // Data row
+                [
+                    surveyData.name,
+                    surveyData.gender,
+                    surveyData.institution,
+                    surveyData.languages_experience,
+                    surveyData.block_programming_rating,
+                    surveyData.text_programming_rating,
+                    surveyData.scratch_7a,
+                    surveyData.scratch_7b,
+                    surveyData.scratch_7c,
+                    surveyData.scratch_7d,
+                    surveyData.microbit_8a,
+                    surveyData.microbit_8b,
+                    surveyData.microbit_8c,
+                    surveyData.microbit_8d,
+                    surveyData.appinventor_9a,
+                    surveyData.appinventor_9b,
+                    surveyData.appinventor_9c,
+                    surveyData.appinventor_9d,
+                    surveyData.dash_10a,
+                    surveyData.dash_10b,
+                    surveyData.python_11a,
+                    surveyData.python_11b,
+                    surveyData.python_11c,
+                    surveyData.python_11d,
+                    surveyData.additional_comments
+                ]
+            ];
+            
+            // Create worksheet
+            const ws = XLSX.utils.aoa_to_sheet(wsData);
+            
+            // Set column widths
+            ws['!cols'] = [
+                { wch: 20 }, // Name
+                { wch: 15 }, // Gender
+                { wch: 25 }, // Institution
+                { wch: 30 }, // Languages
+                { wch: 15 }, // Block rating
+                { wch: 15 }, // Text rating
+                { wch: 12 }, // Scratch 7a
+                { wch: 12 }, // Scratch 7b
+                { wch: 12 }, // Scratch 7c
+                { wch: 12 }, // Scratch 7d
+                { wch: 12 }, // Micro:bit 8a
+                { wch: 12 }, // Micro:bit 8b
+                { wch: 12 }, // Micro:bit 8c
+                { wch: 12 }, // Micro:bit 8d
+                { wch: 15 }, // App Inventor 9a
+                { wch: 15 }, // App Inventor 9b
+                { wch: 15 }, // App Inventor 9c
+                { wch: 15 }, // App Inventor 9d
+                { wch: 15 }, // Dash 10a
+                { wch: 15 }, // Dash 10b
+                { wch: 12 }, // Python 11a
+                { wch: 12 }, // Python 11b
+                { wch: 12 }, // Python 11c
+                { wch: 12 }, // Python 11d
+                { wch: 40 }  // Comments
+            ];
+            
+            // Add worksheet to workbook
+            XLSX.utils.book_append_sheet(wb, ws, 'Survey Response');
+            
+            // Generate filename with timestamp
+            const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, -5);
+            const filename = `Khao_sat_UNESCO_UNITWIN_${timestamp}.xlsx`;
+            
+            // Download file
+            XLSX.writeFile(wb, filename);
+        }
+
+        // Google Sheets functions
+        function openSheetsModal() {
+            if (!isSubmitted) {
+                alert('Vui lòng gửi khảo sát trước');
+                return;
+            }
+            document.getElementById('sheetsModal').style.display = 'flex';
+        }
+
+        function closeSheetsModal() {
+            document.getElementById('sheetsModal').style.display = 'none';
+        }
+
+        function copyScriptCode() {
+            const code = document.getElementById('scriptCode').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                alert('Đã sao chép mã vào clipboard!');
+            });
+        }
+
+        async function testConnection() {
+            const url = document.getElementById('sheetsUrl').value.trim();
+            const status = document.getElementById('sheetsStatus');
+            
+            if (!url) {
+                status.innerHTML = '<p style="color: var(--color-error);">Vui lòng nhập URL triển khai</p>';
+                return;
+            }
+            
+            status.innerHTML = '<p style="color: var(--color-info);">Đang kiểm tra kết nối...</p>';
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({test: true})
+                });
+                
+                status.innerHTML = '<p style="color: var(--color-success);">✓ Kết nối thành công! Bạn có thể gửi dữ liệu.</p>';
+            } catch (error) {
+                status.innerHTML = '<p style="color: var(--color-warning);">Không thể xác thực do CORS, nhưng URL có thể vẫn hoạt động. Hãy thử gửi dữ liệu.</p>';
+            }
+        }
+
+        async function sendToSheets() {
+            const url = document.getElementById('sheetsUrl').value.trim();
+            const status = document.getElementById('sheetsStatus');
+            
+            if (!url) {
+                status.innerHTML = '<p style="color: var(--color-error);">Vui lòng nhập URL triển khai</p>';
+                return;
+            }
+            
+            if (!isSubmitted) {
+                status.innerHTML = '<p style="color: var(--color-error);">Vui lòng gửi khảo sát trước</p>';
+                return;
+            }
+            
+            status.innerHTML = '<p style="color: var(--color-info);">Đang gửi dữ liệu...</p>';
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(surveyData)
+                });
+                
+                status.innerHTML = '<p style="color: var(--color-success);">✓ Dữ liệu đã được gửi thành công đến Google Sheet!</p>';
+                
+                setTimeout(() => {
+                    closeSheetsModal();
+                }, 2000);
+            } catch (error) {
+                status.innerHTML = '<p style="color: var(--color-error);">Lỗi: ' + error.message + '</p>';
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('sheetsModal');
+            if (event.target === modal) {
+                closeSheetsModal();
+            }
+        }
+    </script>
+</body>
+</html>
